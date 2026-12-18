@@ -1,0 +1,9 @@
+services:
+  nexacart:
+    build: .
+    ports: ["8501:8501"]
+    env_file: [.env]
+    volumes:
+      - nexacart-runtime:/app/runtime
+volumes:
+  nexacart-runtime:

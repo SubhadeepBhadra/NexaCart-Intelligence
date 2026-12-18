@@ -1,0 +1,10 @@
+streamlit
+python-dotenv
+numpy
+pandas
+google-genai
+faiss-cpu
+sentence-transformers
+socksio
+pytest
+langfuse==5.3.0

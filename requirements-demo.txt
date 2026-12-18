@@ -1,0 +1,6 @@
+streamlit
+python-dotenv
+numpy
+pandas
+pytest
+langfuse==5.3.0

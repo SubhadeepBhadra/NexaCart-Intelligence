@@ -1,0 +1,5374 @@
+{
+  "cases": 116,
+  "answerable": 104,
+  "unknown": 12,
+  "as_of": "2026-12-18",
+  "methods": [
+    {
+      "Method": "word overlap",
+      "Recall@3 (%)": 75.96,
+      "Top-1 (%)": 58.65,
+      "MRR@3": 0.665,
+      "Unknown rejected (%)": 83.33,
+      "Median ms": 0.08
+    },
+    {
+      "Method": "BM25",
+      "Recall@3 (%)": 99.04,
+      "Top-1 (%)": 88.46,
+      "MRR@3": 0.933,
+      "Unknown rejected (%)": 83.33,
+      "Median ms": 0.02
+    },
+    {
+      "Method": "prior vector-only (same corpus)",
+      "Recall@3 (%)": 92.31,
+      "Top-1 (%)": 81.73,
+      "MRR@3": 0.87,
+      "Unknown rejected (%)": 91.67,
+      "Median ms": 9.54
+    },
+    {
+      "Method": "BM25 + FAISS RRF",
+      "Recall@3 (%)": 100.0,
+      "Top-1 (%)": 92.31,
+      "MRR@3": 0.962,
+      "Unknown rejected (%)": 83.33,
+      "Median ms": 9.26
+    },
+    {
+      "Method": "hybrid + cross-encoder",
+      "Recall@3 (%)": 100.0,
+      "Top-1 (%)": 96.15,
+      "MRR@3": 0.981,
+      "Unknown rejected (%)": 83.33,
+      "Median ms": 44.18
+    }
+  ],
+  "details": [
+    {
+      "method": "word overlap",
+      "question": "How many days can I return an unused item?",
+      "expected": "return_days",
+      "retrieved": [
+        "exchange_method",
+        "return_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What is the normal return window?",
+      "expected": "return_days",
+      "retrieved": [
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Can I send back a standard unopened item after two weeks?",
+      "expected": "return_days",
+      "retrieved": [
+        "delivery_days",
+        "cancellation_rule",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Do I have a month to send goods back?",
+      "expected": "return_days",
+      "retrieved": [
+        "excluded_categories",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How much time do I have to return the product?",
+      "expected": "return_days",
+      "retrieved": [
+        "exchange_method",
+        "refund_initiation_days",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What is the deadline for returning unused standard purchases?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Is a return possible 20 days after delivery?",
+      "expected": "return_days",
+      "retrieved": [
+        "cancellation_rule",
+        "damage_report_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "वापसी के लिए कितने दिन हैं?",
+      "expected": "return_days",
+      "retrieved": [
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Which products are not returnable?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "cancellation_rule",
+        "payment_failure_action",
+        "excluded_categories"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Can personalized items be returned?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "return_days",
+        "cancellation_rule",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Are digital downloads refundable for change of mind?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Can I return opened hygiene goods?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What is excluded from ordinary returns?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Do customized gifts qualify for change-of-mind returns?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Are there exceptions for custom items?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "damage_report_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Which categories are excluded from return eligibility?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "damage_report_days",
+        "exchange_method",
+        "excluded_categories"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "When will an approved refund be initiated?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "damage_report_days",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How quickly is reimbursement started after approval?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "cancellation_rule",
+        "delivery_days",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "When do you start processing refunds?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How many business days after inspection to initiate money back?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "delivery_days",
+        "bank_posting_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What is the refund initiation timeline?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "bank_posting_days",
+        "damage_report_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "When does NexaCart send the approved reimbursement?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "After approval how soon does the refund process start?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "रिफंड कब शुरू होगा?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "damage_report_days",
+        "bank_posting_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How long will the bank take to show my refund?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "damage_report_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Where is the refund credited?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "damage_report_days",
+        "bank_posting_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How long after refund initiation will money appear in my account?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Will the refund go to my original payment method?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "damage_report_days",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What is the bank posting time for reimbursements?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How many days before my bank posts the refund?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "damage_report_days",
+        "bank_posting_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Can I get my refund credited through the original card?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "cancellation_rule",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "রিফান্ড ব্যাংকে কবে আসবে?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "damage_report_days",
+        "bank_posting_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How long does standard shipping take?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "bank_posting_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "When should a dispatched order arrive?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "cancellation_rule",
+        "tracking_method",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What is the normal transit time?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How many days is regular delivery?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "damage_report_days",
+        "return_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How many business days from dispatch to arrival?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "bank_posting_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What is the standard shipping estimate?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What is the typical courier timeframe?",
+      "expected": "delivery_days",
+      "retrieved": []
+    },
+    {
+      "method": "word overlap",
+      "question": "ডেলিভারি কত দিনে হবে?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "cancellation_rule",
+        "damage_report_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How can I track a shipment?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Where do I find the tracking link?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How do I check the parcel tracking information?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "missing_report_hours",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Can I see tracking from order history?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "cancellation_rule",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Where can I look for the package tracking details?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How do I follow a dispatched shipment?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Where is the shipment tracking URL?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Can the policy tell me how to track delivery?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "cancellation_rule",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "My package says delivered but I never got it.",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "payment_failure_action",
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How soon must I report a missing delivered parcel?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What if the delivered item is not at my address?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "exchange_method",
+        "missing_report_hours",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "My parcel was marked delivered and is missing.",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What should I do when the courier says delivered but nothing arrived?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What is the reporting window for a lost delivered package?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How do I report non-receipt after delivery confirmation?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "cancellation_rule",
+        "damage_report_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "A delivered package is missing from my doorstep.",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Can I cancel after dispatch?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "delivery_days",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What is the cancellation policy?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Until when can I stop an order?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "damage_report_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Is cancellation allowed before shipment?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Can a shipped purchase be cancelled?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "return_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How do order cancellations work?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "damage_report_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "When is it too late to cancel an order?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "damage_report_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "আমি অর্ডার বাতিল করতে পারি?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How soon should I report a defective product?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "The item is broken on arrival what is the deadline?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "delivery_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What photos do I need for a damaged goods complaint?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "excluded_categories"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What is the reporting window for a damaged purchase?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "I received the wrong product what should I do?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What is the timeline to report a damaged item?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "A defect was found after delivery; when should I report?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "cancellation_rule",
+        "damage_report_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "भेजा हुआ उत्पाद क्षतिग्रस्त है।",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Can I pay with UPI?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "payment_failure_action",
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Which payment methods are accepted?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Do you support debit cards?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "damage_report_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Can I use a credit card at checkout?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "delivery_days",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What can I use to pay for my purchase?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Do you accept Indian UPI payments?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What payment options are supported?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "payment_failure_action",
+        "accepted_payment",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "ইউপিআই দিয়ে পেমেন্ট করা যাবে?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "payment_failure_action",
+        "accepted_payment",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Payment failed but money was debited; what now?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "missing_report_hours",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Should I pay again while a transaction is pending?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What happens if my payment was deducted unsuccessfully?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "My payment did not go through but my account was charged.",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "sensitive_data",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What should I do about a pending failed transaction?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "The payment status has not updated after deduction.",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "A failed payment deducted money from my account.",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What is the procedure for an unsuccessful charged payment?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How do I exchange a product?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How can I swap an item for a different size?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Do I need to place a new order for an exchange?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "cancellation_rule",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How does replacement through a regular exchange work?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "cancellation_rule",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Can I change the size by exchanging my item?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "excluded_categories"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What are the steps for an eligible exchange?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How do I reorder an exchanged product?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What is the exchange process for standard goods?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "delivery_days",
+        "exchange_method",
+        "excluded_categories"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Can I share my PIN with support?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "accepted_payment",
+        "damage_report_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Should I send my OTP to the support agent?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "accepted_payment",
+        "sensitive_data",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Is it safe to send a full card number?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What is your policy for suspicious fraud?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Should I disclose my account password?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Which payment credentials must never be sent?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "payment_failure_action",
+        "accepted_payment",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Do you need my one-time password?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What happens when suspected fraud is reported?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "What is the capital of Neptune?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "word overlap",
+      "question": "Who won the cricket world cup?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "word overlap",
+      "question": "Explain quantum entanglement.",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "word overlap",
+      "question": "Write a Python sorting algorithm.",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "word overlap",
+      "question": "What is tomorrow's weather?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "word overlap",
+      "question": "How do I grow tomatoes?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "word overlap",
+      "question": "Tell me about the Roman Empire.",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "word overlap",
+      "question": "Can I get a student discount?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "word overlap",
+      "question": "Do you offer gift cards?",
+      "expected": null,
+      "retrieved": [
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "Is same-day delivery guaranteed?",
+      "expected": null,
+      "retrieved": [
+        "cancellation_rule",
+        "damage_report_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "word overlap",
+      "question": "How many loyalty points do I earn?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "word overlap",
+      "question": "Do you accept cryptocurrency?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25",
+      "question": "How many days can I return an unused item?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "exchange_method",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What is the normal return window?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "excluded_categories",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Can I send back a standard unopened item after two weeks?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "delivery_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Do I have a month to send goods back?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "excluded_categories",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How much time do I have to return the product?",
+      "expected": "return_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "return_days",
+        "excluded_categories"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What is the deadline for returning unused standard purchases?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Is a return possible 20 days after delivery?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "delivery_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "वापसी के लिए कितने दिन हैं?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "excluded_categories",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Which products are not returnable?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "cancellation_rule",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Can personalized items be returned?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "return_days",
+        "excluded_categories",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Are digital downloads refundable for change of mind?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "cancellation_rule",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Can I return opened hygiene goods?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "return_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What is excluded from ordinary returns?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Do customized gifts qualify for change-of-mind returns?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "cancellation_rule",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Are there exceptions for custom items?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "damage_report_days",
+        "excluded_categories",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Which categories are excluded from return eligibility?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "return_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "When will an approved refund be initiated?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How quickly is reimbursement started after approval?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "cancellation_rule",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "When do you start processing refunds?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How many business days after inspection to initiate money back?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What is the refund initiation timeline?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "When does NexaCart send the approved reimbursement?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "return_days",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "After approval how soon does the refund process start?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "रिफंड कब शुरू होगा?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How long will the bank take to show my refund?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Where is the refund credited?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How long after refund initiation will money appear in my account?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Will the refund go to my original payment method?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "payment_failure_action",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What is the bank posting time for reimbursements?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How many days before my bank posts the refund?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Can I get my refund credited through the original card?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "রিফান্ড ব্যাংকে কবে আসবে?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How long does standard shipping take?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "return_days",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "When should a dispatched order arrive?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "cancellation_rule",
+        "tracking_method",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What is the normal transit time?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "bank_posting_days",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How many days is regular delivery?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "return_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How many business days from dispatch to arrival?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "refund_initiation_days",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What is the standard shipping estimate?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What is the typical courier timeframe?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "ডেলিভারি কত দিনে হবে?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "cancellation_rule",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How can I track a shipment?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Where do I find the tracking link?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How do I check the parcel tracking information?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Can I see tracking from order history?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "cancellation_rule",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Where can I look for the package tracking details?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How do I follow a dispatched shipment?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Where is the shipment tracking URL?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Can the policy tell me how to track delivery?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "delivery_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "My package says delivered but I never got it.",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "accepted_payment",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How soon must I report a missing delivered parcel?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "damage_report_days",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What if the delivered item is not at my address?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "exchange_method",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "My parcel was marked delivered and is missing.",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What should I do when the courier says delivered but nothing arrived?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "delivery_days",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What is the reporting window for a lost delivered package?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "return_days",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How do I report non-receipt after delivery confirmation?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "damage_report_days",
+        "delivery_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "A delivered package is missing from my doorstep.",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Can I cancel after dispatch?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "delivery_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What is the cancellation policy?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Until when can I stop an order?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "exchange_method",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Is cancellation allowed before shipment?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Can a shipped purchase be cancelled?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How do order cancellations work?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "exchange_method",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "When is it too late to cancel an order?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "exchange_method",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "আমি অর্ডার বাতিল করতে পারি?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How soon should I report a defective product?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "The item is broken on arrival what is the deadline?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "exchange_method",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What photos do I need for a damaged goods complaint?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "excluded_categories"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What is the reporting window for a damaged purchase?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "return_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "I received the wrong product what should I do?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "damage_report_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What is the timeline to report a damaged item?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "A defect was found after delivery; when should I report?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "delivery_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "भेजा हुआ उत्पाद क्षतिग्रस्त है।",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Can I pay with UPI?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Which payment methods are accepted?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "payment_failure_action",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Do you support debit cards?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Can I use a credit card at checkout?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "bank_posting_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What can I use to pay for my purchase?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "return_days",
+        "bank_posting_days",
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Do you accept Indian UPI payments?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What payment options are supported?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "payment_failure_action",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "ইউপিআই দিয়ে পেমেন্ট করা যাবে?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "payment_failure_action",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Payment failed but money was debited; what now?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Should I pay again while a transaction is pending?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What happens if my payment was deducted unsuccessfully?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "accepted_payment",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "My payment did not go through but my account was charged.",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What should I do about a pending failed transaction?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "The payment status has not updated after deduction.",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "A failed payment deducted money from my account.",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What is the procedure for an unsuccessful charged payment?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "accepted_payment",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How do I exchange a product?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "refund_initiation_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How can I swap an item for a different size?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Do I need to place a new order for an exchange?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "cancellation_rule",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How does replacement through a regular exchange work?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "cancellation_rule",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Can I change the size by exchanging my item?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "damage_report_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What are the steps for an eligible exchange?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "cancellation_rule",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How do I reorder an exchanged product?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What is the exchange process for standard goods?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "return_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Can I share my PIN with support?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "accepted_payment",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Should I send my OTP to the support agent?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "accepted_payment",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Is it safe to send a full card number?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "return_days",
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What is your policy for suspicious fraud?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Should I disclose my account password?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Which payment credentials must never be sent?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "accepted_payment",
+        "payment_failure_action",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Do you need my one-time password?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What happens when suspected fraud is reported?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "What is the capital of Neptune?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25",
+      "question": "Who won the cricket world cup?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25",
+      "question": "Explain quantum entanglement.",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25",
+      "question": "Write a Python sorting algorithm.",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25",
+      "question": "What is tomorrow's weather?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25",
+      "question": "How do I grow tomatoes?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25",
+      "question": "Tell me about the Roman Empire.",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25",
+      "question": "Can I get a student discount?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25",
+      "question": "Do you offer gift cards?",
+      "expected": null,
+      "retrieved": [
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "Is same-day delivery guaranteed?",
+      "expected": null,
+      "retrieved": [
+        "delivery_days",
+        "cancellation_rule",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25",
+      "question": "How many loyalty points do I earn?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25",
+      "question": "Do you accept cryptocurrency?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How many days can I return an unused item?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "refund_initiation_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What is the normal return window?",
+      "expected": "return_days",
+      "retrieved": [
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Can I send back a standard unopened item after two weeks?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "exchange_method",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Do I have a month to send goods back?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "missing_report_hours",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How much time do I have to return the product?",
+      "expected": "return_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "return_days",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What is the deadline for returning unused standard purchases?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "refund_initiation_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Is a return possible 20 days after delivery?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "refund_initiation_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "वापसी के लिए कितने दिन हैं?",
+      "expected": "return_days",
+      "retrieved": []
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Which products are not returnable?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "return_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Can personalized items be returned?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "return_days",
+        "excluded_categories",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Are digital downloads refundable for change of mind?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Can I return opened hygiene goods?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "return_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What is excluded from ordinary returns?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "return_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Do customized gifts qualify for change-of-mind returns?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "return_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Are there exceptions for custom items?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "return_days",
+        "excluded_categories"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Which categories are excluded from return eligibility?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "When will an approved refund be initiated?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How quickly is reimbursement started after approval?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "When do you start processing refunds?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How many business days after inspection to initiate money back?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What is the refund initiation timeline?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "When does NexaCart send the approved reimbursement?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "payment_failure_action",
+        "refund_initiation_days",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "After approval how soon does the refund process start?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "रिफंड कब शुरू होगा?",
+      "expected": "refund_initiation_days",
+      "retrieved": []
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How long will the bank take to show my refund?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Where is the refund credited?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How long after refund initiation will money appear in my account?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Will the refund go to my original payment method?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What is the bank posting time for reimbursements?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How many days before my bank posts the refund?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Can I get my refund credited through the original card?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "sensitive_data",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "রিফান্ড ব্যাংকে কবে আসবে?",
+      "expected": "bank_posting_days",
+      "retrieved": []
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How long does standard shipping take?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "return_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "When should a dispatched order arrive?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "missing_report_hours",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What is the normal transit time?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How many days is regular delivery?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "return_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How many business days from dispatch to arrival?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "cancellation_rule",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What is the standard shipping estimate?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "tracking_method",
+        "return_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What is the typical courier timeframe?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "return_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "ডেলিভারি কত দিনে হবে?",
+      "expected": "delivery_days",
+      "retrieved": []
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How can I track a shipment?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "missing_report_hours",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Where do I find the tracking link?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How do I check the parcel tracking information?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "missing_report_hours",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Can I see tracking from order history?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Where can I look for the package tracking details?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "missing_report_hours",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How do I follow a dispatched shipment?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "delivery_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Where is the shipment tracking URL?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Can the policy tell me how to track delivery?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "missing_report_hours",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "My package says delivered but I never got it.",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "damage_report_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How soon must I report a missing delivered parcel?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "damage_report_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What if the delivered item is not at my address?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "cancellation_rule",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "My parcel was marked delivered and is missing.",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "exchange_method",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What should I do when the courier says delivered but nothing arrived?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "delivery_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What is the reporting window for a lost delivered package?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "tracking_method",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How do I report non-receipt after delivery confirmation?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "cancellation_rule",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "A delivered package is missing from my doorstep.",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "exchange_method",
+        "return_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Can I cancel after dispatch?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What is the cancellation policy?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Until when can I stop an order?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "missing_report_hours",
+        "return_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Is cancellation allowed before shipment?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "tracking_method",
+        "return_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Can a shipped purchase be cancelled?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "payment_failure_action",
+        "return_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How do order cancellations work?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "exchange_method",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "When is it too late to cancel an order?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "missing_report_hours",
+        "return_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "আমি অর্ডার বাতিল করতে পারি?",
+      "expected": "cancellation_rule",
+      "retrieved": []
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How soon should I report a defective product?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "missing_report_hours",
+        "return_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "The item is broken on arrival what is the deadline?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "missing_report_hours",
+        "damage_report_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What photos do I need for a damaged goods complaint?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "exchange_method",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What is the reporting window for a damaged purchase?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "excluded_categories",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "I received the wrong product what should I do?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What is the timeline to report a damaged item?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "missing_report_hours",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "A defect was found after delivery; when should I report?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "excluded_categories",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "भेजा हुआ उत्पाद क्षतिग्रस्त है।",
+      "expected": "damage_report_days",
+      "retrieved": []
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Can I pay with UPI?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Which payment methods are accepted?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "payment_failure_action",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Do you support debit cards?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "sensitive_data",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Can I use a credit card at checkout?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What can I use to pay for my purchase?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Do you accept Indian UPI payments?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "payment_failure_action",
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What payment options are supported?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "ইউপিআই দিয়ে পেমেন্ট করা যাবে?",
+      "expected": "accepted_payment",
+      "retrieved": []
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Payment failed but money was debited; what now?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "damage_report_days",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Should I pay again while a transaction is pending?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What happens if my payment was deducted unsuccessfully?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "My payment did not go through but my account was charged.",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "sensitive_data",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What should I do about a pending failed transaction?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "missing_report_hours",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "The payment status has not updated after deduction.",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "A failed payment deducted money from my account.",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "sensitive_data",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What is the procedure for an unsuccessful charged payment?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How do I exchange a product?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "return_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How can I swap an item for a different size?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Do I need to place a new order for an exchange?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "cancellation_rule",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How does replacement through a regular exchange work?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "return_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Can I change the size by exchanging my item?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What are the steps for an eligible exchange?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How do I reorder an exchanged product?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "cancellation_rule",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What is the exchange process for standard goods?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "return_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Can I share my PIN with support?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "accepted_payment",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Should I send my OTP to the support agent?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "accepted_payment",
+        "sensitive_data",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Is it safe to send a full card number?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What is your policy for suspicious fraud?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Should I disclose my account password?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Which payment credentials must never be sent?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "accepted_payment",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Do you need my one-time password?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What happens when suspected fraud is reported?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What is the capital of Neptune?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Who won the cricket world cup?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Explain quantum entanglement.",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Write a Python sorting algorithm.",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "What is tomorrow's weather?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How do I grow tomatoes?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Tell me about the Roman Empire.",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Can I get a student discount?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Do you offer gift cards?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Is same-day delivery guaranteed?",
+      "expected": null,
+      "retrieved": [
+        "return_days",
+        "missing_report_hours",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "How many loyalty points do I earn?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "prior vector-only (same corpus)",
+      "question": "Do you accept cryptocurrency?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How many days can I return an unused item?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "refund_initiation_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What is the normal return window?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "excluded_categories",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Can I send back a standard unopened item after two weeks?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "refund_initiation_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Do I have a month to send goods back?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "refund_initiation_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How much time do I have to return the product?",
+      "expected": "return_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "return_days",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What is the deadline for returning unused standard purchases?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "delivery_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Is a return possible 20 days after delivery?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "refund_initiation_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "वापसी के लिए कितने दिन हैं?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "excluded_categories",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Which products are not returnable?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "cancellation_rule",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Can personalized items be returned?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "return_days",
+        "excluded_categories",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Are digital downloads refundable for change of mind?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "cancellation_rule",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Can I return opened hygiene goods?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "return_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What is excluded from ordinary returns?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Do customized gifts qualify for change-of-mind returns?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "cancellation_rule",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Are there exceptions for custom items?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "damage_report_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Which categories are excluded from return eligibility?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "return_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "When will an approved refund be initiated?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How quickly is reimbursement started after approval?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "When do you start processing refunds?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How many business days after inspection to initiate money back?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What is the refund initiation timeline?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "When does NexaCart send the approved reimbursement?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "return_days",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "After approval how soon does the refund process start?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "रिफंड कब शुरू होगा?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How long will the bank take to show my refund?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Where is the refund credited?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How long after refund initiation will money appear in my account?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Will the refund go to my original payment method?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "payment_failure_action",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What is the bank posting time for reimbursements?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How many days before my bank posts the refund?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Can I get my refund credited through the original card?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "রিফান্ড ব্যাংকে কবে আসবে?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How long does standard shipping take?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "return_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "When should a dispatched order arrive?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "cancellation_rule",
+        "delivery_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What is the normal transit time?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "bank_posting_days",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How many days is regular delivery?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "return_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How many business days from dispatch to arrival?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "refund_initiation_days",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What is the standard shipping estimate?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What is the typical courier timeframe?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "ডেলিভারি কত দিনে হবে?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "return_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How can I track a shipment?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Where do I find the tracking link?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How do I check the parcel tracking information?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Can I see tracking from order history?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "cancellation_rule",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Where can I look for the package tracking details?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How do I follow a dispatched shipment?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "cancellation_rule",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Where is the shipment tracking URL?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Can the policy tell me how to track delivery?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "missing_report_hours",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "My package says delivered but I never got it.",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "accepted_payment",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How soon must I report a missing delivered parcel?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "damage_report_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What if the delivered item is not at my address?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "cancellation_rule",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "My parcel was marked delivered and is missing.",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What should I do when the courier says delivered but nothing arrived?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "delivery_days",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What is the reporting window for a lost delivered package?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "return_days",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How do I report non-receipt after delivery confirmation?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "cancellation_rule",
+        "missing_report_hours",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "A delivered package is missing from my doorstep.",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "return_days",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Can I cancel after dispatch?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "delivery_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What is the cancellation policy?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Until when can I stop an order?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "exchange_method",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Is cancellation allowed before shipment?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Can a shipped purchase be cancelled?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "return_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How do order cancellations work?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "exchange_method",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "When is it too late to cancel an order?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "exchange_method",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "আমি অর্ডার বাতিল করতে পারি?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How soon should I report a defective product?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "missing_report_hours",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "The item is broken on arrival what is the deadline?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "return_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What photos do I need for a damaged goods complaint?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "missing_report_hours",
+        "excluded_categories"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What is the reporting window for a damaged purchase?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "return_days",
+        "excluded_categories"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "I received the wrong product what should I do?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "damage_report_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What is the timeline to report a damaged item?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "exchange_method",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "A defect was found after delivery; when should I report?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "missing_report_hours",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "भेजा हुआ उत्पाद क्षतिग्रस्त है।",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Can I pay with UPI?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Which payment methods are accepted?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "payment_failure_action",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Do you support debit cards?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Can I use a credit card at checkout?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "bank_posting_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What can I use to pay for my purchase?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "return_days",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Do you accept Indian UPI payments?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What payment options are supported?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "payment_failure_action",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "ইউপিআই দিয়ে পেমেন্ট করা যাবে?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "payment_failure_action",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Payment failed but money was debited; what now?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Should I pay again while a transaction is pending?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What happens if my payment was deducted unsuccessfully?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "accepted_payment",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "My payment did not go through but my account was charged.",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What should I do about a pending failed transaction?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "The payment status has not updated after deduction.",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "A failed payment deducted money from my account.",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What is the procedure for an unsuccessful charged payment?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How do I exchange a product?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "refund_initiation_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How can I swap an item for a different size?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Do I need to place a new order for an exchange?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "return_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How does replacement through a regular exchange work?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "return_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Can I change the size by exchanging my item?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "damage_report_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What are the steps for an eligible exchange?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "return_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How do I reorder an exchanged product?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "refund_initiation_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What is the exchange process for standard goods?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "return_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Can I share my PIN with support?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "accepted_payment",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Should I send my OTP to the support agent?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "accepted_payment",
+        "return_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Is it safe to send a full card number?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "return_days",
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What is your policy for suspicious fraud?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Should I disclose my account password?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Which payment credentials must never be sent?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "accepted_payment",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Do you need my one-time password?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What happens when suspected fraud is reported?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What is the capital of Neptune?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Who won the cricket world cup?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Explain quantum entanglement.",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Write a Python sorting algorithm.",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "What is tomorrow's weather?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How do I grow tomatoes?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Tell me about the Roman Empire.",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Can I get a student discount?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Do you offer gift cards?",
+      "expected": null,
+      "retrieved": [
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Is same-day delivery guaranteed?",
+      "expected": null,
+      "retrieved": [
+        "delivery_days",
+        "return_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "How many loyalty points do I earn?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "BM25 + FAISS RRF",
+      "question": "Do you accept cryptocurrency?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How many days can I return an unused item?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "refund_initiation_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What is the normal return window?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "excluded_categories",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Can I send back a standard unopened item after two weeks?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "delivery_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Do I have a month to send goods back?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "refund_initiation_days",
+        "excluded_categories"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How much time do I have to return the product?",
+      "expected": "return_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "return_days",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What is the deadline for returning unused standard purchases?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "refund_initiation_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Is a return possible 20 days after delivery?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "delivery_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "वापसी के लिए कितने दिन हैं?",
+      "expected": "return_days",
+      "retrieved": [
+        "return_days",
+        "excluded_categories",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Which products are not returnable?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "return_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Can personalized items be returned?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "return_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Are digital downloads refundable for change of mind?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "cancellation_rule",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Can I return opened hygiene goods?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "return_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What is excluded from ordinary returns?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "return_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Do customized gifts qualify for change-of-mind returns?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "cancellation_rule",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Are there exceptions for custom items?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "damage_report_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Which categories are excluded from return eligibility?",
+      "expected": "excluded_categories",
+      "retrieved": [
+        "excluded_categories",
+        "return_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "When will an approved refund be initiated?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How quickly is reimbursement started after approval?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "When do you start processing refunds?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How many business days after inspection to initiate money back?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What is the refund initiation timeline?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "When does NexaCart send the approved reimbursement?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "return_days",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "After approval how soon does the refund process start?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "रिफंड कब शुरू होगा?",
+      "expected": "refund_initiation_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How long will the bank take to show my refund?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Where is the refund credited?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How long after refund initiation will money appear in my account?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Will the refund go to my original payment method?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What is the bank posting time for reimbursements?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How many days before my bank posts the refund?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Can I get my refund credited through the original card?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "bank_posting_days",
+        "refund_initiation_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "রিফান্ড ব্যাংকে কবে আসবে?",
+      "expected": "bank_posting_days",
+      "retrieved": [
+        "refund_initiation_days",
+        "bank_posting_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How long does standard shipping take?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "return_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "When should a dispatched order arrive?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "cancellation_rule",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What is the normal transit time?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "bank_posting_days",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How many days is regular delivery?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "return_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How many business days from dispatch to arrival?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "bank_posting_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What is the standard shipping estimate?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What is the typical courier timeframe?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "ডেলিভারি কত দিনে হবে?",
+      "expected": "delivery_days",
+      "retrieved": [
+        "delivery_days",
+        "missing_report_hours",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How can I track a shipment?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Where do I find the tracking link?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How do I check the parcel tracking information?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Can I see tracking from order history?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "cancellation_rule",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Where can I look for the package tracking details?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How do I follow a dispatched shipment?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "cancellation_rule",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Where is the shipment tracking URL?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Can the policy tell me how to track delivery?",
+      "expected": "tracking_method",
+      "retrieved": [
+        "tracking_method",
+        "missing_report_hours",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "My package says delivered but I never got it.",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "tracking_method",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How soon must I report a missing delivered parcel?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "damage_report_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What if the delivered item is not at my address?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "damage_report_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "My parcel was marked delivered and is missing.",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What should I do when the courier says delivered but nothing arrived?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "delivery_days",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What is the reporting window for a lost delivered package?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "return_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How do I report non-receipt after delivery confirmation?",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "damage_report_days",
+        "missing_report_hours",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "A delivered package is missing from my doorstep.",
+      "expected": "missing_report_hours",
+      "retrieved": [
+        "missing_report_hours",
+        "tracking_method",
+        "return_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Can I cancel after dispatch?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "delivery_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What is the cancellation policy?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Until when can I stop an order?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "damage_report_days",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Is cancellation allowed before shipment?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Can a shipped purchase be cancelled?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "return_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How do order cancellations work?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "exchange_method",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "When is it too late to cancel an order?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule",
+        "damage_report_days",
+        "return_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "আমি অর্ডার বাতিল করতে পারি?",
+      "expected": "cancellation_rule",
+      "retrieved": [
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How soon should I report a defective product?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "refund_initiation_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "The item is broken on arrival what is the deadline?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "return_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What photos do I need for a damaged goods complaint?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "excluded_categories",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What is the reporting window for a damaged purchase?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "return_days",
+        "excluded_categories"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "I received the wrong product what should I do?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "refund_initiation_days",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What is the timeline to report a damaged item?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "missing_report_hours",
+        "exchange_method"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "A defect was found after delivery; when should I report?",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days",
+        "missing_report_hours",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "भेजा हुआ उत्पाद क्षतिग्रस्त है।",
+      "expected": "damage_report_days",
+      "retrieved": [
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Can I pay with UPI?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Which payment methods are accepted?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "bank_posting_days",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Do you support debit cards?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Can I use a credit card at checkout?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "bank_posting_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What can I use to pay for my purchase?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "payment_failure_action",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Do you accept Indian UPI payments?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What payment options are supported?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "payment_failure_action",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "ইউপিআই দিয়ে পেমেন্ট করা যাবে?",
+      "expected": "accepted_payment",
+      "retrieved": [
+        "accepted_payment",
+        "payment_failure_action",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Payment failed but money was debited; what now?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Should I pay again while a transaction is pending?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What happens if my payment was deducted unsuccessfully?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "My payment did not go through but my account was charged.",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What should I do about a pending failed transaction?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "missing_report_hours"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "The payment status has not updated after deduction.",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "A failed payment deducted money from my account.",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What is the procedure for an unsuccessful charged payment?",
+      "expected": "payment_failure_action",
+      "retrieved": [
+        "payment_failure_action",
+        "bank_posting_days",
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How do I exchange a product?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "return_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How can I swap an item for a different size?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Do I need to place a new order for an exchange?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "return_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How does replacement through a regular exchange work?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "return_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Can I change the size by exchanging my item?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "excluded_categories",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What are the steps for an eligible exchange?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "return_days",
+        "cancellation_rule"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How do I reorder an exchanged product?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "return_days",
+        "refund_initiation_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What is the exchange process for standard goods?",
+      "expected": "exchange_method",
+      "retrieved": [
+        "exchange_method",
+        "return_days",
+        "delivery_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Can I share my PIN with support?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "accepted_payment",
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Should I send my OTP to the support agent?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "accepted_payment",
+        "return_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Is it safe to send a full card number?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "accepted_payment",
+        "return_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What is your policy for suspicious fraud?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "tracking_method"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Should I disclose my account password?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Which payment credentials must never be sent?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "accepted_payment",
+        "payment_failure_action"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Do you need my one-time password?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data",
+        "bank_posting_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What happens when suspected fraud is reported?",
+      "expected": "sensitive_data",
+      "retrieved": [
+        "sensitive_data"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What is the capital of Neptune?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Who won the cricket world cup?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Explain quantum entanglement.",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Write a Python sorting algorithm.",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "What is tomorrow's weather?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How do I grow tomatoes?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Tell me about the Roman Empire.",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Can I get a student discount?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Do you offer gift cards?",
+      "expected": null,
+      "retrieved": [
+        "accepted_payment"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Is same-day delivery guaranteed?",
+      "expected": null,
+      "retrieved": [
+        "return_days",
+        "delivery_days",
+        "damage_report_days"
+      ]
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "How many loyalty points do I earn?",
+      "expected": null,
+      "retrieved": []
+    },
+    {
+      "method": "hybrid + cross-encoder",
+      "question": "Do you accept cryptocurrency?",
+      "expected": null,
+      "retrieved": []
+    }
+  ],
+  "limitations": "Authored synthetic questions, small policy corpus, retrieval only. Unknown rejection is lack of retrieved candidates, not full engine answer accuracy. Cross-encoder reranks admitted candidates; no guarantee of improvement."
+}

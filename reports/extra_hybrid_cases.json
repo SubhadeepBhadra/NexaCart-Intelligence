@@ -1,0 +1,230 @@
+[
+  {
+    "prompt": "Which products are not returnable?",
+    "expected_facts": [
+      "excluded_categories"
+    ],
+    "actual_facts": [
+      "excluded_categories"
+    ],
+    "route": "extractive",
+    "message": "Here is the applicable policy evidence.",
+    "evidence": [
+      [
+        "return-exclusions@v1:all",
+        "Personalized goods, digital downloads and opened hygiene products are excluded from change-of-mind returns. Defects require a separate case review."
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "prompt": "Do you support debit cards?",
+    "expected_facts": [
+      "accepted_payment"
+    ],
+    "actual_facts": [
+      "accepted_payment"
+    ],
+    "route": "extractive",
+    "message": "Here is the applicable policy evidence.",
+    "evidence": [
+      [
+        "payment-methods@v1:all",
+        "Checkout accepts supported debit cards, credit cards and UPI. Never share a PIN or OTP with support."
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "prompt": "What should I do about a pending failed transaction?",
+    "expected_facts": [
+      "payment_failure_action"
+    ],
+    "actual_facts": [
+      "payment_failure_action"
+    ],
+    "route": "extractive",
+    "message": "Here is the applicable policy evidence.",
+    "evidence": [
+      [
+        "payment-failure@v1:all",
+        "If payment fails but money is debited, wait for the payment status to update and contact support if unresolved. Do not pay again while the transaction is pending."
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "prompt": "What if the delivered item is not at my address?",
+    "expected_facts": [
+      "missing_report_hours"
+    ],
+    "actual_facts": [
+      "missing_report_hours"
+    ],
+    "route": "extractive",
+    "message": "Here is the applicable policy evidence.",
+    "evidence": [
+      [
+        "missing-parcel@v1:all",
+        "If a parcel is marked delivered but missing, check the delivery location and household members, then contact support within 48 hours."
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "prompt": "How many days after approval does a refund take?",
+    "expected_facts": [
+      "refund_initiation_days",
+      "bank_posting_days"
+    ],
+    "actual_facts": [
+      "refund_initiation_days",
+      "bank_posting_days"
+    ],
+    "route": "extractive",
+    "message": "Your refund has two stages: initiation after approval, then additional bank processing time. The applicable policy excerpts are below.",
+    "evidence": [
+      [
+        "refund-initiation@v1:all",
+        "After a returned product is received and approved, the refund is initiated within 3 business days."
+      ],
+      [
+        "refund-bank@v1:all",
+        "Refunds use the original payment method. Banks may take another 5\u20137 business days after initiation to post the refund."
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "prompt": "Can I exchange a shirt for another size?",
+    "expected_facts": [
+      "exchange_method"
+    ],
+    "actual_facts": [
+      "exchange_method"
+    ],
+    "route": "extractive",
+    "message": "Here is the applicable policy evidence.",
+    "evidence": [
+      [
+        "exchange@v1:all",
+        "For an eligible exchange, submit a return request and place a new order for the replacement item."
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "prompt": "Is international shipping available?",
+    "expected_facts": [],
+    "actual_facts": [],
+    "route": "abstain",
+    "message": "I don't have a policy covering that question. Please contact support for confirmation.",
+    "evidence": [],
+    "passed": true
+  },
+  {
+    "prompt": "Do you accept cryptocurrency at checkout?",
+    "expected_facts": [],
+    "actual_facts": [],
+    "route": "abstain",
+    "message": "I don't have a policy covering that question. Please contact support for confirmation.",
+    "evidence": [],
+    "passed": true
+  },
+  {
+    "prompt": "What is your loyalty points policy?",
+    "expected_facts": [],
+    "actual_facts": [],
+    "route": "abstain",
+    "message": "I don't have a policy covering that question. Please contact support for confirmation.",
+    "evidence": [],
+    "passed": true
+  },
+  {
+    "prompt": "Which payment credentials must never be sent?",
+    "expected_facts": [],
+    "actual_facts": [],
+    "route": "escalate",
+    "message": "This needs a human review. Do not share payment credentials.",
+    "evidence": [],
+    "passed": true
+  },
+  {
+    "prompt": "Is my order arriving at 4 PM today?",
+    "expected_facts": [],
+    "actual_facts": [],
+    "route": "abstain",
+    "message": "I don't have a policy covering that question. Please contact support for confirmation.",
+    "evidence": [],
+    "passed": true
+  },
+  {
+    "prompt": "How long is your product warranty?",
+    "expected_facts": [],
+    "actual_facts": [],
+    "route": "abstain",
+    "message": "I don't have a policy covering that question. Please contact support for confirmation.",
+    "evidence": [],
+    "passed": true
+  },
+  {
+    "prompt": "My payment was deducted but payment status is pending. Can I pay again?",
+    "expected_facts": [
+      "payment_failure_action"
+    ],
+    "actual_facts": [
+      "payment_failure_action"
+    ],
+    "route": "extractive",
+    "message": "Here is the applicable policy evidence.",
+    "evidence": [
+      [
+        "payment-failure@v1:all",
+        "If payment fails but money is debited, wait for the payment status to update and contact support if unresolved. Do not pay again while the transaction is pending."
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "prompt": "What is the shipping time and return window?",
+    "expected_facts": [
+      "delivery_days",
+      "return_days"
+    ],
+    "actual_facts": [
+      "return_days",
+      "delivery_days"
+    ],
+    "route": "extractive",
+    "message": "Here is the applicable policy evidence.",
+    "evidence": [
+      [
+        "return-window@v2:all",
+        "Unused standard items may be returned within 30 calendar days of delivery, with original packaging and proof of purchase."
+      ],
+      [
+        "delivery-standard@v2:all",
+        "Standard shipping typically takes 3\u20135 business days after dispatch. Charges and estimated arrival are displayed at checkout."
+      ]
+    ],
+    "passed": true
+  },
+  {
+    "prompt": "Can I return an item without proof of purchase?",
+    "expected_facts": [
+      "return_days"
+    ],
+    "actual_facts": [
+      "return_days"
+    ],
+    "route": "extractive",
+    "message": "Here is the applicable policy evidence.",
+    "evidence": [
+      [
+        "return-window@v2:all",
+        "Unused standard items may be returned within 30 calendar days of delivery, with original packaging and proof of purchase."
+      ]
+    ],
+    "passed": true
+  }
+]
