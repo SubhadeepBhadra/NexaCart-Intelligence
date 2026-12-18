@@ -2,6 +2,8 @@
 
 **Evidence-grounded retail support | Hybrid RAG | LLMOps | Streamlit**
 
+**[Launch the live Streamlit demo](https://nexacart-intelligence-bhadra.streamlit.app/)** — the public deployment starts in credential-free BM25/extractive mode. Gemini and Langfuse are optional integrations for private/local configuration.
+
 NexaCart Intelligence is an AI-assisted retail policy support application that helps customers and support teams understand returns, refunds, shipping, payments and exchanges using the policy that applies to their selected date and region.
 
 Instead of letting an LLM invent a policy answer, NexaCart retrieves relevant policy records, checks that the required facts are complete and consistent, and displays exact source excerpts with policy IDs. If the model is unavailable, a verified local answer can still be provided.
